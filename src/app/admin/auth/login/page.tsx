@@ -98,7 +98,7 @@ const AdminLogin = () => {
           {/* HEADER */}
           <div className="flex flex-col justify-start items-start gap-1">
             <Image
-              src={imagesAddresses.images.logoNew}
+              src={imagesAddresses.images.logo}
               alt="logo"
               width={120}
               height={120}

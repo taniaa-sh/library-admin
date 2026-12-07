@@ -85,7 +85,7 @@ const AdminResetPass = () => {
                         <div className="flex justify-between items-center">
                             <div>
                                 <Image
-                                    src={imagesAddresses.images.logoNew}
+                                    src={imagesAddresses.images.logo}
                                     alt="logo"
                                     width={120}
                                     height={120}
