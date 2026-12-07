@@ -19,4 +19,5 @@ export const Axios_Route = {
     adminApproveRequest: "api/adminAuth/requests/approve",
     adminDenyRequest: "api/adminAuth/requests/reject",
     adminDeleteAdmin: "api/adminAuth/delete",
+    updatePassword: "api/adminAuth/forgetPassword",
 };
