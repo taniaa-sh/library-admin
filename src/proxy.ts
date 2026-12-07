@@ -4,10 +4,10 @@ import { NextRequest, NextResponse } from "next/server";
 export function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
 
-  const token = request.cookies.get("accessToken")?.value;
+  const token = request.cookies.get("admin_access_token")?.value;
   const userLogined = Boolean(token);
 
-  const isAuthPage = pathname.startsWith("/auth");
+  const isAuthPage = pathname.startsWith("/admin/auth");
   const isLandingPage = pathname == "/";
 
   if (isLandingPage) {
@@ -15,7 +15,7 @@ export function proxy(request: NextRequest) {
   }
 
   // if (isAuthPage && userLogined) {
-  //   const redirectUrl = new URL(SiteUrls.search, request.url);
+  //   const redirectUrl = new URL(SiteUrls.admin, request.url);
   //   return NextResponse.redirect(redirectUrl);
   // }
 

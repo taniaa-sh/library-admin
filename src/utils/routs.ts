@@ -10,6 +10,7 @@ const SiteUrls = {
   allAdmins: "/admin/allAdmin",
   adminNotFound: "/admin/notFoundAdmin",
   adminLogin: "/admin/auth/login",
+  logout: "/admin/auth/logout",
   adminRgister: "/admin/auth/rgister",
   adminForgetPass: "/admin/auth/forgetPass",
   adminResetPass: "/admin/auth/resetPass",
