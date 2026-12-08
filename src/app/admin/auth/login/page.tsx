@@ -85,9 +85,8 @@ const AdminLogin = () => {
         err instanceof Error ? err.message : "Something went wrong",
         "error"
       )
-    } finally {
-      setLoading(false)
     }
+    setLoading(false);
   }
 
   return (
