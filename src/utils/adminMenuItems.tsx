@@ -6,7 +6,7 @@ export const menuItems = [
         title: "Home",
         image: imagesAddresses.icons.home,
         activeImage: imagesAddresses.icons.homeActive,
-        link: SiteUrls.admin,
+        link: SiteUrls.home,
         id: 1
     },
     {

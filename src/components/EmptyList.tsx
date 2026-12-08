@@ -31,7 +31,7 @@ const EmptyList = () => {
         color="blue"
         text="back to home"
         containerClassName="!mt-4 cursor-pointer"
-        onClick={() => router.push(SiteUrls.admin)}
+        onClick={() => router.push(SiteUrls.home)}
       />
     </div>
   );

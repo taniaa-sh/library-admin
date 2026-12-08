@@ -40,14 +40,14 @@ export default function RootLayout({
         <script
           dangerouslySetInnerHTML={{
             __html: `
-                            (function() {
-                                try {
-                                    const saved = localStorage.getItem('themeAdmin');              
-                                    if (saved === 'dark') {
-                                        document.documentElement.classList.add('dark');
-                                } catch (_) {}
-                            })();
-                        `,
+                (function() {
+                    try {
+                        const saved = localStorage.getItem('themeAdmin');              
+                        if (saved === 'dark') {
+                            document.documentElement.classList.add('dark');
+                    } catch (_) {}
+                })();
+            `,
           }}
         />
       </head>

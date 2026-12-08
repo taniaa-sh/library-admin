@@ -75,9 +75,8 @@ const AdminLogin = () => {
 
       showToast("Login successfully", "success")
 
-      router.push(SiteUrls.admin)
+      router.push(SiteUrls.panel)
       router.refresh()
-
     } catch (err) {
       console.log(err)
 

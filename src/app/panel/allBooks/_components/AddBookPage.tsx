@@ -5,7 +5,7 @@ import { useForm, SubmitHandler } from 'react-hook-form';
 import { yupResolver } from '@hookform/resolvers/yup';
 import * as yup from 'yup';
 import { AxiosMethodEnum, BookFormInputs } from '@/utils/type';
-import DragAndDropUpload from '../../../../../components/DragAndDropUpload';
+import DragAndDropUpload from '../../../../components/DragAndDropUpload';
 import { ChromePicker } from 'react-color';
 import { motion } from 'framer-motion';
 import CustomButton from '@/components/CustomButton';

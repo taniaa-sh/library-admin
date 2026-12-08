@@ -3,7 +3,7 @@
 import { useRouter } from 'next/navigation';
 import imagesAddresses from '@/utils/imageAddresses';
 import SiteUrls from '@/utils/routs';
-import CustomButton from '../../../../../components/CustomButton';
+import CustomButton from '../../../../components/CustomButton';
 
 const AddBookBtn = () => {
     const router = useRouter();

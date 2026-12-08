@@ -6,7 +6,7 @@ import AdminSidebar from "./_components/AdminSidebar";
 import AdminHeader from "./_components/AdminHeader";
 
 export const metadata: Metadata = {
-    title: "Library App Admin",
+    title: "Library Admin",
     description: "an university app admin",
     icons: {
         icon: "./favicon.ico",

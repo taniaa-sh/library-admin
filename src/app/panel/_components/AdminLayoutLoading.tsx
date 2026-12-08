@@ -1,9 +1,8 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import animationData from "../../../../../public/lottie/supportLoading.json";
+import animationData from "../../../../public/lottie/supportLoading.json";
 import dynamic from "next/dynamic";
-import fallbackGif from "../../../../../public/gif/LoadingAnimationBlue.gif";
 
 const Lottie = dynamic(() => import("lottie-react"), {
     ssr: false,
@@ -27,7 +26,7 @@ const AdminLayoutLoading = () => {
                 />
             ) : (
                 <img
-                    src={fallbackGif.src}
+                    src="/gif/LoadingAnimationBlue.gif"
                     alt="Loading..."
                     className="w-[100px] sm:w-[200px]"
                 />

@@ -7,22 +7,22 @@ export function proxy(request: NextRequest) {
   const token = request.cookies.get("admin_access_token")?.value;
   const userLogined = Boolean(token);
 
-  const isAuthPage = pathname.startsWith("/admin/auth");
+  const isAuthPage = pathname.startsWith("/auth");
   const isLandingPage = pathname == "/";
 
   if (isLandingPage) {
     return NextResponse.next();
   }
 
-  // if (isAuthPage && userLogined) {
-  //   const redirectUrl = new URL(SiteUrls.admin, request.url);
-  //   return NextResponse.redirect(redirectUrl);
-  // }
+  if (isAuthPage && userLogined) {
+    const redirectUrl = new URL(SiteUrls.panel, request.url);
+    return NextResponse.redirect(redirectUrl);
+  }
 
-  // if (!isAuthPage && !userLogined) {
-  //   const redirectUrl = new URL(SiteUrls.logout, request.url);
-  //   return NextResponse.redirect(redirectUrl);
-  // }
+  if (!isAuthPage && !userLogined) {
+    const redirectUrl = new URL(SiteUrls.logout, request.url);
+    return NextResponse.redirect(redirectUrl);
+  }
 
   if (!isAuthPage && userLogined) {
     return NextResponse.next();
