@@ -67,8 +67,7 @@ const AdminLogin = () => {
       const result = await response.json()
 
       if (!response.ok) {
-        const errorMessage =
-          result?.message || "Login failed. Please try again."
+        const errorMessage = result?.message || "Login failed. Please try again."
 
         throw new Error(errorMessage)
       }
@@ -103,7 +102,7 @@ const AdminLogin = () => {
               className="!h-[20px] !w-[120px] lg:mx-0 hidden dark:block"
             />
             <Image
-              src={imagesAddresses.icons.FrameWhite2}
+              src={imagesAddresses.icons.FrameWhite}
               alt="logo"
               width={120}
               height={120}
