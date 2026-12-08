@@ -164,7 +164,7 @@ const AdminHeader = (props: PropsType) => {
                                             />
                                             <div className="flex flex-col gap-1">
                                                 <div className="flex items-center justify-between">
-                                                    <p className="font-medium text-base text-dark-400 dark:text-gray-100">{props.adminName}</p>
+                                                    <p className="font-medium text-xs lg:text-base text-dark-400 dark:text-gray-100">{props.adminName}</p>
                                                     <Image
                                                         src={imagesAddresses.icons.logout}
                                                         alt="logout"
@@ -177,7 +177,7 @@ const AdminHeader = (props: PropsType) => {
                                                         }}
                                                     />
                                                 </div>
-                                                <p className="font-normal text-sm text-[#8D8D8D] dark:text-gray-400">{props.adminEmail}</p>
+                                                <p className="font-normal text-xs lg:text-sm text-[#8D8D8D] dark:text-gray-400">{props.adminEmail}</p>
                                             </div>
                                         </div>
                                     </motion.div>
@@ -246,11 +246,11 @@ const AdminHeader = (props: PropsType) => {
 
                     </div>
                 </div>
-                <input
+                {/* <input
                     className="md:hidden block p-2 rounded-lg placeholder-gray-400 dark:placeholder-gray-500 border border-gray-300 dark:border-gray-600 bg-white dark:bg-dark-400 text-black dark:text-whitew-full md:w-[280px] lg:w-[300px] transition-all"
                     type="text"
                     placeholder="Search..."
-                />
+                /> */}
             </div>
         </>
     );

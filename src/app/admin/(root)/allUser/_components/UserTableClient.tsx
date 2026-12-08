@@ -111,15 +111,24 @@ const UserTableClient = ({ data }: Props) => {
                         alt="Avatar"
                         width={isMobile ? 30 : 40}
                         height={isMobile ? 30 : 40}
-                        className="rounded-full object-cover"
+                        className="rounded-full object-cover hidden md:block"
                     />
                     <div className="flex flex-col gap-1">
                         <p className={`font-semibold ${isMobile ? 'text-sm' : 'text-base'} text-dark-400 dark:text-white`}>{row.fullName}</p>
-                        <p className={`${isMobile ? 'text-xs' : 'text-sm'} text-dark-50 dark:text-gray-400 break-words`}>{row.email}</p>
+                        <p className={`${isMobile ? 'text-xs' : 'text-sm'} hidden lg:block text-dark-50 dark:text-gray-400 break-words`}>{row.email}</p>
                     </div>
                 </div>
             ),
         },
+        ...(isMobile ? [{
+            key: 'email' as const,
+            label: 'email',
+            render: (row: User) => (
+                <p className="text-xs text-dark-50 dark:text-gray-400 break-words">
+                    {row.email}
+                </p>
+            ),
+        }] : []),
         { key: 'createdAt', label: 'Date Joined' },
         // {
         //     key: 'role',
