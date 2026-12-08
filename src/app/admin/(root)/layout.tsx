@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { cookies } from "next/headers";
 import ProgressBar from "@/components/ProgressBar";
 import ScrollProgressBar from "@/components/ScrollProgressBar";
 import AdminSidebar from "./_components/AdminSidebar";
@@ -12,11 +13,15 @@ export const metadata: Metadata = {
     }
 };
 
-export default function AdminLayout({
+export default async function AdminLayout({
     children,
 }: {
     children: React.ReactNode;
 }) {
+    const cookieStore = await cookies();
+    const adminName = cookieStore.get("admin_name")?.value || "";
+    const adminEmail = cookieStore.get("admin_email")?.value || "";
+
     return (
         <html lang="en">
             <body className="min-h-dvh bg-white dark:bg-[#0d1b3b] transition-colors admin">
@@ -24,9 +29,15 @@ export default function AdminLayout({
                     <ProgressBar />
                     <ScrollProgressBar />
                     <div className="flex gap-10">
-                        <AdminSidebar />
+                        <AdminSidebar
+                            adminName={adminName}
+                            adminEmail={adminEmail}
+                        />
                         <div className="flex flex-col gap-20 w-full lg:!ml-[280px]">
-                            <AdminHeader />
+                            <AdminHeader
+                                adminName={adminName}
+                                adminEmail={adminEmail}
+                            />
                             {children}
                         </div>
                     </div>

@@ -197,12 +197,12 @@ const AdminLogin = () => {
                 </p>
               )}
 
-              <p
+              {/* <p
                 className='self-end text-xs md:text-sm text-primary-admin dark:text-blue-200 cursor-pointer'
                 onClick={() => router.push(SiteUrls.adminForgetPass)}
               >
                 forget your password ?
-              </p>
+              </p> */}
             </div>
 
             <CustomButton

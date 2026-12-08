@@ -49,6 +49,22 @@ export async function POST(req: NextRequest) {
             maxAge: 60 * 60,
         });
 
+        res.cookies.set("admin_name", data.admin.fullName, {
+            httpOnly: true,
+            secure: process.env.NODE_ENV === "production",
+            sameSite: "lax",
+            path: "/",
+            maxAge: 60 * 60,
+        });
+
+        res.cookies.set("admin_email", data.admin.email, {
+            httpOnly: true,
+            secure: process.env.NODE_ENV === "production",
+            sameSite: "lax",
+            path: "/",
+            maxAge: 60 * 60,
+        });
+
         return res;
 
     } catch (error) {

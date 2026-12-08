@@ -11,7 +11,12 @@ import { motion, AnimatePresence } from "framer-motion";
 import AdminLogoutModal from "./AdminLogoutModal";
 import CustomButton from "@/components/CustomButton";
 
-const AdminHeader = () => {
+interface PropsType {
+    adminName: string;
+    adminEmail: string;
+}
+
+const AdminHeader = (props: PropsType) => {
     const router = useRouter();
     const [isOpenSidebar, setIsOpenSidebar] = useState(false);
     const [showLogoutModal, setShowLogoutModal] = useState(false);
@@ -149,7 +154,7 @@ const AdminHeader = () => {
                                         </div>
 
                                         {/* PROFILE */}
-                                        <div className="flex gap-2 items-center border-2 border-light-400 dark:border-dark-400 rounded-[62px] py-[10px] px-3 cursor-pointer">
+                                        <div className="flex gap-2 items-center border-2 border-light-400 dark:border-dark-400 rounded-lg py-[10px] px-3 cursor-pointer">
                                             <Image
                                                 src={imagesAddresses.images.profile}
                                                 alt="profile"
@@ -158,20 +163,22 @@ const AdminHeader = () => {
                                                 className="rounded-full"
                                             />
                                             <div className="flex flex-col gap-1">
-                                                <p className="font-medium text-base text-dark-400 dark:text-gray-100">Adrian Hajdin</p>
-                                                <p className="font-normal text-sm text-[#8D8D8D] dark:text-gray-400">adrian@jsmastery.pro</p>
+                                                <div className="flex items-center justify-between">
+                                                    <p className="font-medium text-base text-dark-400 dark:text-gray-100">{props.adminName}</p>
+                                                    <Image
+                                                        src={imagesAddresses.icons.logout}
+                                                        alt="logout"
+                                                        width={16}
+                                                        height={16}
+                                                        className="cursor-pointer"
+                                                        onClick={() => {
+                                                            setShowLogoutModal(true)
+                                                            setIsOpenSidebar(false)
+                                                        }}
+                                                    />
+                                                </div>
+                                                <p className="font-normal text-sm text-[#8D8D8D] dark:text-gray-400">{props.adminEmail}</p>
                                             </div>
-                                            <Image
-                                                src={imagesAddresses.icons.logout}
-                                                alt="logout"
-                                                width={24}
-                                                height={24}
-                                                className="cursor-pointer"
-                                                onClick={() => {
-                                                    setShowLogoutModal(true)
-                                                    setIsOpenSidebar(false)
-                                                }}
-                                            />
                                         </div>
                                     </motion.div>
                                 </motion.div>
@@ -184,14 +191,14 @@ const AdminHeader = () => {
                         {/* TEXT SECTION */}
                         <div className="flex flex-col gap-[6px]">
                             <p className="font-semibold text-lg lg:text-2xl text-dark-500 dark:text-white">
-                                Welcome, Adrian
+                                Welcome, {props.adminName}
                             </p>
                             <p className="font-normal text-xs lg:text-base text-slate-500 dark:text-slate-300">
                                 Monitor all of your projects here
                             </p>
                         </div>
                         <div className="flex items-center gap-2 !shrink-0 lg:mr-80">
-                            <input
+                            {/* <input
                                 className="
                                hidden md:block
                                p-3 rounded-lg
@@ -204,7 +211,7 @@ const AdminHeader = () => {
                                "
                                 type="text"
                                 placeholder="Search users, books by title, author, or genre."
-                            />
+                            /> */}
 
                             <Image
                                 src={isDarkAdmin ? imagesAddresses.icons.darkLightMode2 : imagesAddresses.icons.darkLightMode}

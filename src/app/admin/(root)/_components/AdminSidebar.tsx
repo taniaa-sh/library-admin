@@ -8,7 +8,12 @@ import { usePathname } from "next/navigation";
 import { useState } from "react";
 import AdminLogoutModal from "./AdminLogoutModal";
 
-const AdminSidebar = () => {
+interface PropsType {
+    adminName: string;
+    adminEmail: string;
+}
+
+const AdminSidebar = (props: PropsType) => {
     const pathname = usePathname();
     const [showLogoutModal, setShowLogoutModal] = useState(false);
 
@@ -81,7 +86,7 @@ const AdminSidebar = () => {
                     className="
                     flex gap-2 items-center 
                     border-2 border-light-400 dark:border-dark-400
-                    rounded-[62px] py-[10px] px-3
+                    rounded-xl py-[10px] px-3
                     bg-white dark:bg-dark-400
                     cursor-pointer transition-all
                 "
@@ -94,21 +99,24 @@ const AdminSidebar = () => {
                         className="rounded-full"
                     />
                     <div className="flex flex-col gap-1">
-                        <p className="font-medium text-base text-dark-400 dark:text-white">
-                            Adrian Hajdin
-                        </p>
+                        <div className="flex items-center justify-between">
+                            <p className="font-medium text-base text-dark-400 dark:text-white">
+                                {props.adminName}
+                            </p>
+                            <Image
+                                src={imagesAddresses.icons.logout}
+                                alt="logout"
+                                width={20}
+                                height={20}
+                                className="cursor-pointer"
+                                onClick={() => setShowLogoutModal(true)}
+                            />
+                        </div>
                         <p className="font-normal text-sm text-[#8D8D8D] dark:text-gray-400">
-                            adrian@jsmastery.pro
+                            {props.adminEmail}
                         </p>
                     </div>
-                    <Image
-                        src={imagesAddresses.icons.logout}
-                        alt="logout"
-                        width={24}
-                        height={24}
-                        className="cursor-pointer"
-                        onClick={() => setShowLogoutModal(true)}
-                    />
+
                 </div>
             </div>
         </>
