@@ -5,27 +5,32 @@ export function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
 
   const token = request.cookies.get("admin_access_token")?.value;
-  const userLogined = Boolean(token);
+  const isLoggedIn = Boolean(token);
 
-  const isAuthPage = pathname.startsWith("/auth");
-  const isLandingPage = pathname == "/";
+  const isAuthPage =
+    pathname === "/auth" || pathname.startsWith("/auth/");
+
+  const isLandingPage = pathname === "/";
+  const isLogoutPage = pathname === SiteUrls.logout;
 
   if (isLandingPage) {
     return NextResponse.next();
   }
 
-  if (isAuthPage && userLogined) {
-    const redirectUrl = new URL(SiteUrls.panel, request.url);
-    return NextResponse.redirect(redirectUrl);
-  }
-
-  if (!isAuthPage && !userLogined) {
-    const redirectUrl = new URL(SiteUrls.logout, request.url);
-    return NextResponse.redirect(redirectUrl);
-  }
-
-  if (!isAuthPage && userLogined) {
+  if (isLogoutPage) {
     return NextResponse.next();
+  }
+
+  if (isAuthPage && isLoggedIn) {
+    return NextResponse.redirect(
+      new URL(SiteUrls.panel, request.url)
+    );
+  }
+
+  if (!isAuthPage && !isLoggedIn) {
+    return NextResponse.redirect(
+      new URL(SiteUrls.logout, request.url)
+    );
   }
 
   return NextResponse.next();

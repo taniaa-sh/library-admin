@@ -19,37 +19,19 @@ const AdminLogoutModal = ({ setShowLogoutModal }: LogoutModalProps) => {
     const [isLoading, setIsLoading] = useState(false);
 
     const handleClose = () => {
-        if (isLoading) return;
-
-        setIsClosing(true);
-        setTimeout(() => setShowLogoutModal(false), 250);
-    };
-
-    const handleLogout = async () => {
         if (isLoading || isClosing) return;
 
-        setIsLoading(true);
-
-        try {
-            const response = await fetch("/api/auth/logout", {
-                method: "POST",
-                cache: "no-store",
-            });
-
-            if (!response.ok) {
-                throw new Error("Logout failed");
-            }
-
+        setIsClosing(true);
+        setTimeout(() => {
             setShowLogoutModal(false);
+        }, 250);
+    };
 
-            router.replace(SiteUrls.adminLogin);
-            router.refresh();
+    const handleLogout = () => {
+        if (isLoading) return;
 
-        } catch (error) {
-            console.error("Logout error:", error);
-        } finally {
-            setIsLoading(false);
-        }
+        setIsLoading(true);
+        router.replace(SiteUrls.logout);
     };
 
     useEffect(() => {
@@ -105,6 +87,7 @@ const AdminLogoutModal = ({ setShowLogoutModal }: LogoutModalProps) => {
                                 color="red1"
                                 containerClassName="w-fit cursor-pointer flex text-nowrap"
                                 onClick={handleLogout}
+                                isDisable={isLoading}
                             />
 
                             <CustomButton
@@ -112,6 +95,7 @@ const AdminLogoutModal = ({ setShowLogoutModal }: LogoutModalProps) => {
                                 color="white"
                                 containerClassName="w-fit cursor-pointer flex text-nowrap"
                                 onClick={handleClose}
+                                isDisable={isLoading}
                             />
                         </div>
                     </div>
@@ -161,6 +145,7 @@ const AdminLogoutModal = ({ setShowLogoutModal }: LogoutModalProps) => {
                             color="red1"
                             containerClassName="w-full cursor-pointer flex text-nowrap"
                             onClick={handleLogout}
+                            isDisable={isLoading}
                         />
 
                         <CustomButton
@@ -168,6 +153,7 @@ const AdminLogoutModal = ({ setShowLogoutModal }: LogoutModalProps) => {
                             color="white"
                             containerClassName="w-full cursor-pointer flex text-nowrap"
                             onClick={handleClose}
+                            isDisable={isLoading}
                         />
                     </div>
                 </div>
