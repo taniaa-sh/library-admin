@@ -17,6 +17,31 @@ interface User {
     updatedAt: string;
 }
 
+interface BorrowRequest {
+    _id: string;
+    id: number;
+    user: {
+        _id: string;
+        email: string;
+        fullName: string;
+        universityId: string;
+        profileImage?: string;
+    };
+    book: {
+        _id: string;
+        id: number;
+        title: string;
+        author: string;
+        genre: string;
+        bookImage: string;
+    };
+    quantity: number;
+    status: "PENDING" | "APPROVED" | "BORROWED" | "RETURNED" | "REJECTED" | "OVERDUE";
+    requestedAt: string;
+    createdAt: string;
+    updatedAt: string;
+}
+
 interface Book {
     _id: string;
     id: number;
@@ -37,21 +62,6 @@ interface BooksApiResponse {
     success: boolean;
     count: number;
     data: Book[];
-}
-
-interface BorrowRequest {
-    _id: string;
-    status: "PENDING" | "APPROVED" | "REJECTED" | "BORROWED" | "RETURNED";
-    book: {
-        title: string;
-        author: string;
-        bookImage?: string;
-    };
-    user: {
-        fullName: string;
-        email: string;
-    };
-    createdAt: string;
 }
 
 interface AdminRequest {
@@ -120,6 +130,23 @@ const fetchLatestBooks = async (token: string): Promise<Book[]> => {
     }
 };
 
+// Rezervation API
+const fetchRezervation = async (token: string): Promise<any[]> => {
+    try {
+        const response = await fetchData<undefined, any>({
+            baseUrl: process.env.NEXT_PUBLIC_BASE_URL!,
+            apiRoute: Axios_Route.allReservation,
+            method: AxiosMethodEnum.get,
+            token,
+        });
+
+        return response?.data?.data ?? [];
+    } catch (error) {
+        console.error("Latest Books API Error:", error);
+        return [];
+    }
+};
+
 const AdminPage = async () => {
     const cookieStore = await cookies();
     const token = cookieStore.get("admin_access_token")?.value;
@@ -153,11 +180,7 @@ const AdminPage = async () => {
         fetchLatestBooks(token),
 
         // All Borrow Requests
-        getData<BorrowRequest>(
-            Axios_Route.allBook,
-            token,
-            "requests"
-        ),
+        fetchRezervation(token),
 
         // All Account Requests
         getData<AdminRequest>(

@@ -3,28 +3,28 @@
 import Image from 'next/image';
 import { useState } from 'react';
 import AdminTable, { Column } from '../../_components/AdminTable';
-import imagesAddresses from '@/utils/imageAddresses';
-import CustomStatusBorrowReq from './CustomStatusBorrowReq';
 import ReactPaginate from 'react-paginate';
 import { useRouter } from 'next/navigation';
-
-type Borrow = {
-    book: string;
-    userRequested: string;
-    status: string;
-    borrowedDate: string;
-    returnDate: string;
-    dueDate: string;
-    receipt: string;
-};
+import { BorrowRequest } from '../page';
 
 interface Props {
-    data: Borrow[];
+    data: BorrowRequest[];
 }
 
+const formatDate = (date: string | null) => {
+    if (!date) return '-';
+
+    return new Date(date).toLocaleDateString('en-GB', {
+        year: 'numeric',
+        month: 'short',
+        day: '2-digit',
+    });
+};
+
 const BorrowReqClient = ({ data }: Props) => {
-    const [borrowReq, setBorrowReq] = useState<Borrow[]>(data);
+    const [borrowReq] = useState<BorrowRequest[]>(data);
     const router = useRouter();
+
     const totalPages = 10;
 
     const handlePageClick = (selectedItem: { selected: number }) => {
@@ -32,44 +32,111 @@ const BorrowReqClient = ({ data }: Props) => {
         router.push(`?page=${page}`);
     };
 
-    const columns: Column<Borrow>[] = [
-        { key: 'book', label: 'Book' },
-        { key: 'userRequested', label: 'User Requested' },
+    const columns: Column<BorrowRequest>[] = [
+        {
+            key: 'book',
+            label: 'Book',
+            render: (row) => (
+                <div className="flex items-center gap-3">
+                    <div className="flex flex-col gap-1">
+                        <span className="font-medium text-gray-900 dark:text-white">
+                            {row.book.title}
+                        </span>
+                        <span className="text-xs text-gray-500 dark:text-gray-400">
+                            {row.book.author}
+                        </span>
+                        <span className="text-xs text-gray-500 dark:text-gray-400">
+                            {row.book.genre}
+                        </span>
+                    </div>
+                </div>
+            ),
+        },
+        {
+            key: 'user',
+            label: 'User Requested',
+            render: (row) => (
+                <div className="flex items-center gap-3">
+                    <div className="flex flex-col gap-1">
+                        <span className="font-medium text-gray-900 dark:text-white">
+                            {row.user.fullName}
+                        </span>
+                        <span className="text-xs text-gray-500 dark:text-gray-400">
+                            {row.user.email}
+                        </span>
+                        <span className="text-xs text-gray-500 dark:text-gray-400">
+                            ID: {row.user.universityId}
+                        </span>
+                    </div>
+                </div>
+            ),
+        },
+        {
+            key: 'quantity',
+            label: 'Quantity',
+            render: (row) => (
+                <span>{row.quantity}</span>
+            ),
+        },
         {
             key: 'status',
             label: 'Status',
             render: (row) => (
-
-                <CustomStatusBorrowReq
-                    isColor
-                    state={row.status === 'Borrowed' ? 1 : row.status === 'Late Return' ? 2 : 3}
-                />
+                <span
+                    className={`rounded-lg px-3 py-2 text-xs font-medium ${row.status === "PENDING"
+                        ? "bg-yellow-100 text-yellow-700 dark:bg-yellow-900/30 dark:text-yellow-300"
+                        : row.status === "APPROVED"
+                            ? "bg-green-100 text-green-700 dark:bg-green-900/30 dark:text-green-300"
+                            : "bg-red-100 text-red-700 dark:bg-red-900/30 dark:text-red-300"
+                        }`}
+                >
+                    {row.status}
+                </span>
             ),
         },
-        { key: 'borrowedDate', label: 'Borrowed date' },
-        { key: 'returnDate', label: 'Return date' },
-        { key: 'dueDate', label: 'Due Date' },
         {
-            key: 'receipt',
-            label: 'Receipt',
-            render: () => (
-                <div className='flex gap-2 !p-2 rounded-lg bg-light-300 dark:bg-dark-900'>
-                    <Image
-                        src={imagesAddresses.icons.receipt}
-                        alt="Avatar"
-                        width={20}
-                        height={20}
-                        className="cursor-pointer"
-                    />
-                    <p className='text-sm font-medium text-primary-admin'>Generate</p>
-                </div>
+            key: 'requestedAt',
+            label: 'Requested Date',
+            render: (row) => formatDate(row.requestedAt),
+        },
+        {
+            key: 'approvedAt',
+            label: 'Approved Date',
+            render: (row) => formatDate(row.approvedAt),
+        },
+        {
+            key: 'borrowedAt',
+            label: 'Borrowed Date',
+            render: (row) => formatDate(row.borrowedAt),
+        },
+        {
+            key: 'dueDate',
+            label: 'Due Date',
+            render: (row) => formatDate(row.dueDate),
+        },
+        {
+            key: 'returnedAt',
+            label: 'Returned Date',
+            render: (row) => formatDate(row.returnedAt),
+        },
+        {
+            key: 'rejectedReason',
+            label: 'Rejected Reason',
+            render: (row) => (
+                <span className="text-sm text-red-500">
+                    {row.rejectedReason || '-'}
+                </span>
             ),
         },
     ];
 
     return (
         <>
-            <AdminTable columns={columns} data={borrowReq} />
+            <AdminTable
+                columns={columns}
+                data={borrowReq}
+            />
+
             {totalPages > 1 && (
                 <div className="flex justify-center mt-7 overflow-x-auto dark:!text-white">
                     <ReactPaginate
@@ -91,7 +158,7 @@ const BorrowReqClient = ({ data }: Props) => {
                 </div>
             )}
         </>
-    )
+    );
 };
 
 export default BorrowReqClient;

@@ -15,6 +15,31 @@ interface AccountRequest {
     updatedAt: string;
 }
 
+interface BorrowRequest {
+    _id: string;
+    id: number;
+    user: {
+        _id: string;
+        email: string;
+        fullName: string;
+        universityId: string;
+        profileImage?: string;
+    };
+    book: {
+        _id: string;
+        id: number;
+        title: string;
+        author: string;
+        genre: string;
+        bookImage: string;
+    };
+    quantity: number;
+    status: "PENDING" | "APPROVED" | "BORROWED" | "RETURNED" | "REJECTED" | "OVERDUE";
+    requestedAt: string;
+    createdAt: string;
+    updatedAt: string;
+}
+
 interface Book {
     _id: string;
     id: number;
@@ -37,7 +62,7 @@ interface AdminDashboardProps {
         totalUsers: number;
         totalBooks: number;
     };
-    borrowRequests: any[];
+    borrowRequests: BorrowRequest[];
     accountRequests: AccountRequest[];
     latestBooks: Book[];
 }
@@ -76,47 +101,175 @@ const AdminPage = (props: AdminDashboardProps) => {
                 <div className="w-full flex flex-col gap-[22px]">
 
                     {/* Borrow Requests */}
+
+                    {/* Borrow Requests */}
                     <div className="w-full flex flex-col gap-[14px] rounded-2xl bg-white dark:bg-dark-900 p-4">
 
                         <div className="flex justify-between items-center">
-                            <p className="font-semibold text-base sm:text-lg text-dark-400 dark:text-white">
-                                Borrow Requests
-                            </p>
+                            <div className="flex flex-col gap-1">
+                                <p className="font-semibold text-base sm:text-lg text-dark-400 dark:text-white">
+                                    Borrow Requests
+                                </p>
 
-                            <p
-                                className="font-semibold text-sm sm:text-lg text-dark-400 dark:text-white cursor-pointer"
+                                <p className="text-xs text-dark-50 dark:text-gray-400">
+                                    Review pending book borrowing requests
+                                </p>
+                            </div>
+
+                            <div
+                                className="font-semibold text-sm sm:text-base text-dark-400 dark:text-white cursor-pointer hover:opacity-70 transition-opacity shrink-0"
                                 onClick={() => router.push(SiteUrls.adminBorrowReq)}
                             >
                                 View All
-                            </p>
+                            </div>
                         </div>
 
-                        <div className="flex flex-col items-center justify-center gap-4">
-                            <Image
-                                src={imagesAddresses.images.emptyBorrowRequests}
-                                alt="emptyBorrowRequests"
-                                width={193}
-                                height={144}
-                                className="dark:hidden"
-                            />
+                        {props.borrowRequests?.length > 0 ? (
+                            <div className="flex flex-col gap-3">
 
-                            <Image
-                                src={imagesAddresses.images.emptyBorrowRequestsDark}
-                                alt="emptyBorrowRequests"
-                                width={193}
-                                height={144}
-                                className="hidden dark:block"
-                            />
+                                {[...props.borrowRequests]
+                                    .sort(
+                                        (a, b) =>
+                                            new Date(b.requestedAt).getTime() -
+                                            new Date(a.requestedAt).getTime()
+                                    )
+                                    .slice(0, 5)
+                                    .map((request) => (
+                                        <div
+                                            key={request._id}
+                                            className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-3 sm:p-4 rounded-xl border border-light-300 dark:border-dark-400 bg-light-300/60 dark:bg-gray-900 hover:border-gray-300 dark:hover:border-gray-600 transition-all"
+                                        >
+                                            {/* Book Information */}
+                                            <div className="flex items-center gap-3 min-w-0">
 
-                            <p className="text-base font-semibold text-dark-400 dark:text-white">
-                                No Pending Book Requests
-                            </p>
+                                                <Image
+                                                    src={
+                                                        request.book?.bookImage ||
+                                                        imagesAddresses.images.book1
+                                                    }
+                                                    alt={request.book?.title || "Book"}
+                                                    width={55}
+                                                    height={75}
+                                                    className="w-[55px] h-[75px] object-cover rounded-lg shrink-0"
+                                                />
 
-                            <p className="text-sm font-normal text-dark-50 dark:text-gray-400 text-center">
-                                There are no borrow book requests awaiting your review at this time.
-                            </p>
-                        </div>
+                                                <div className="flex flex-col gap-1.5 min-w-0">
+                                                    <p className="font-semibold text-sm sm:text-base text-dark-400 dark:text-white line-clamp-1">
+                                                        {request.book?.title || "Unknown Book"}
+                                                    </p>
+
+                                                    <p className="text-xs sm:text-sm text-dark-50 dark:text-gray-400 truncate">
+                                                        By {request.book?.author || "Unknown Author"}
+                                                    </p>
+
+                                                    <p className="text-xs text-dark-50 dark:text-gray-500">
+                                                        {request.book?.genre}
+                                                    </p>
+                                                </div>
+                                            </div>
+
+                                            {/* User Information */}
+                                            <div className="flex items-center gap-2 min-w-0">
+                                                {request.user?.profileImage ? (
+                                                    <Image
+                                                        src={request.user.profileImage}
+                                                        alt={request.user.fullName}
+                                                        width={36}
+                                                        height={36}
+                                                        className="w-9 h-9 rounded-full object-cover shrink-0"
+                                                    />
+                                                ) : (
+                                                    <div className="w-9 h-9 rounded-full flex items-center justify-center bg-white dark:bg-dark-800 border border-light-300 dark:border-dark-400 shrink-0">
+                                                        <svg
+                                                            width="18"
+                                                            height="18"
+                                                            viewBox="0 0 24 24"
+                                                            fill="none"
+                                                            stroke="currentColor"
+                                                            strokeWidth="1.7"
+                                                            strokeLinecap="round"
+                                                            strokeLinejoin="round"
+                                                            className="text-dark-400 dark:text-gray-300"
+                                                        >
+                                                            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+                                                            <circle cx="12" cy="7" r="4" />
+                                                        </svg>
+                                                    </div>
+                                                )}
+
+                                                <div className="flex flex-col gap-1 min-w-0">
+                                                    <p className="font-medium text-sm text-dark-400 dark:text-white truncate">
+                                                        {request.user?.fullName || "Unknown User"}
+                                                    </p>
+
+                                                    <p className="text-xs text-dark-50 dark:text-gray-400 truncate">
+                                                        {request.user?.email}
+                                                    </p>
+
+                                                    <p className="text-[11px] text-dark-50 dark:text-gray-500">
+                                                        ID: {request.user?.universityId}
+                                                    </p>
+                                                </div>
+                                            </div>
+
+                                            {/* Request Details */}
+                                            <div className="flex sm:flex-col items-center sm:items-end justify-between sm:justify-center gap-2 shrink-0">
+
+                                                <span className="text-xs text-dark-50 dark:text-gray-400">
+                                                    Qty: {request.quantity}
+                                                </span>
+
+                                                <span className="flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[10px] sm:text-xs font-semibold bg-amber-100 text-amber-700 dark:bg-amber-500/10 dark:text-amber-400">
+                                                    <span className="w-1.5 h-1.5 rounded-full bg-amber-500" />
+                                                    Pending
+                                                </span>
+
+                                                <span className="text-[10px] text-dark-50 dark:text-gray-500">
+                                                    {new Date(request.requestedAt || request.createdAt).toLocaleDateString("en-US", {
+                                                        year: "numeric",
+                                                        month: "short",
+                                                        day: "numeric",
+                                                    })}
+                                                </span>
+                                            </div>
+                                        </div>
+                                    ))}
+
+                                {props.borrowRequests.length > 5 && (
+                                    <p className="text-xs text-center text-dark-50 dark:text-gray-400 pt-1">
+                                        +{props.borrowRequests.length - 5} more requests
+                                    </p>
+                                )}
+                            </div>
+                        ) : (
+                            <div className="flex flex-col items-center justify-center gap-4 py-8">
+                                <Image
+                                    src={imagesAddresses.images.emptyBorrowRequests}
+                                    alt="No pending borrow requests"
+                                    width={193}
+                                    height={144}
+                                    className="dark:hidden"
+                                />
+
+                                <Image
+                                    src={imagesAddresses.images.emptyBorrowRequestsDark}
+                                    alt="No pending borrow requests"
+                                    width={193}
+                                    height={144}
+                                    className="hidden dark:block"
+                                />
+
+                                <p className="text-base font-semibold text-dark-400 dark:text-white">
+                                    No Pending Book Requests
+                                </p>
+
+                                <p className="text-sm font-normal text-dark-50 dark:text-gray-400 text-center">
+                                    There are no borrow book requests awaiting your review at this time.
+                                </p>
+                            </div>
+                        )}
                     </div>
+
 
                     {/* Account Requests */}
                     <div className="w-full flex flex-col gap-4 rounded-2xl bg-white dark:bg-dark-900 p-4">
