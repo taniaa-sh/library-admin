@@ -59,6 +59,7 @@ interface Book {
 interface AdminDashboardProps {
     stats: {
         borrowedBooks: number;
+        borrowedReq: number;
         totalUsers: number;
         totalBooks: number;
     };
@@ -77,6 +78,7 @@ const AdminPage = (props: AdminDashboardProps) => {
             <div className="flex flex-col md:flex-row gap-4 !max-w-[1440px]">
                 {[
                     { title: "Borrowed Books", value: props.stats.borrowedBooks },
+                    { title: "Borrowed Requests", value: props.stats.borrowedReq },
                     { title: "Total Users", value: props.stats.totalUsers },
                     { title: "Total Books", value: props.stats.totalBooks },
                 ].map((item, i) => (
@@ -99,8 +101,6 @@ const AdminPage = (props: AdminDashboardProps) => {
 
                 {/* Left Column */}
                 <div className="w-full flex flex-col gap-[22px]">
-
-                    {/* Borrow Requests */}
 
                     {/* Borrow Requests */}
                     <div className="w-full flex flex-col gap-[14px] rounded-2xl bg-white dark:bg-dark-900 p-4">

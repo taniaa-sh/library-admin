@@ -206,6 +206,8 @@ const AdminPage = async () => {
             (request) => request.status === "BORROWED"
         ).length,
 
+        borrowedReq: allBorrowRequests.length,
+
         totalUsers: users.filter(
             (user) => user.role === "USER"
         ).length,
