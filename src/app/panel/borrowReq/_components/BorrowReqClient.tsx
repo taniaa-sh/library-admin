@@ -14,8 +14,6 @@ interface Props {
     data: BorrowRequest[];
 }
 
-type ActionType = 'approve' | 'reject';
-
 const formatDate = (date: string | null) => {
     if (!date) return '-';
 
@@ -35,7 +33,6 @@ const BorrowReqClient = ({ data }: Props) => {
     const [selectedRequest, setSelectedRequest] =
         useState<BorrowRequest | null>(null);
 
-    const [rejectReason, setRejectReason] = useState('');
     const [error, setError] = useState('');
     const [success, setSuccess] = useState('');
 
@@ -49,18 +46,68 @@ const BorrowReqClient = ({ data }: Props) => {
     const handleApprove = async (request: BorrowRequest) => {
         if (loadingId !== null) return;
 
-        const confirmed = window.confirm(
-            `Are you sure you want to approve the borrow request for "${request.book.title}"?`
-        );
+        setError('');
+        setSuccess('');
+        setLoadingId(request.id);
 
-        if (!confirmed) return;
+        try {
+            const obj = {
+                apiRoute: Axios_Route.adminApproveBorrowRequest,
+                data: {
+                    requestId: request.id,
+                },
+            };
 
-        await handleAction(request, 'approve');
+            const response = await fetch('/api/post', {
+                method: AxiosMethodEnum.post,
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify(obj),
+            });
+
+            const res = await response.json();
+            const result = res?.response ?? res;
+
+            if (
+                !response.ok ||
+                res?.success === false ||
+                result?.success === false ||
+                result?.error
+            ) {
+                throw new Error(
+                    result?.message ||
+                    result?.detail ||
+                    res?.message ||
+                    'Failed to approve borrow request'
+                );
+            }
+
+            showToast(
+                result?.message || 'Borrow request approved successfully',
+                'success'
+            );
+
+            router.refresh();
+
+        } catch (error) {
+            console.error('Approve request error:', error);
+
+            const message =
+                error instanceof Error
+                    ? error.message
+                    : 'Something went wrong';
+
+            setError(message);
+            showToast(message, 'error');
+
+        } finally {
+            setLoadingId(null);
+        }
     };
 
     const openRejectModal = (request: BorrowRequest) => {
         setSelectedRequest(request);
-        setRejectReason('');
         setError('');
         setShowRejectModal(true);
     };
@@ -126,65 +173,6 @@ const BorrowReqClient = ({ data }: Props) => {
             setError(message);
             showToast(message, "error");
 
-        } finally {
-            setLoadingId(null);
-        }
-    };
-
-    const handleAction = async (
-        request: BorrowRequest,
-        action: ActionType,
-        reason?: string
-    ) => {
-        if (loadingId !== null) return;
-
-        setLoadingId(request.id);
-        setError('');
-        setSuccess('');
-
-        try {
-            const response = await fetch(
-                `/api/reservation/admin/${request.id}/${action}`,
-                {
-                    method: 'PATCH',
-                    headers: {
-                        'Content-Type': 'application/json',
-                    },
-                    credentials: 'include',
-                    ...(action === 'reject'
-                        ? {
-                            body: JSON.stringify({ reason }),
-                        }
-                        : {}),
-                }
-            );
-
-            const result = await response.json();
-
-            if (!response.ok || result.success === false) {
-                throw new Error(
-                    result.message || 'Something went wrong.'
-                );
-            }
-
-            setSuccess(
-                action === 'approve'
-                    ? 'Borrow request approved successfully.'
-                    : 'Borrow request rejected successfully.'
-            );
-
-            setShowRejectModal(false);
-            setSelectedRequest(null);
-            setRejectReason('');
-
-            router.refresh();
-        } catch (err) {
-            const message =
-                err instanceof Error
-                    ? err.message
-                    : 'Failed to process borrow request.';
-
-            setError(message);
         } finally {
             setLoadingId(null);
         }

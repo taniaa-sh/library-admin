@@ -13,6 +13,7 @@ export const Axios_Route = {
     updateProfile: "api/auth/update-profile",
     allReservation: "api/reservation/admin/all",
     adminRejectBorrowRequest: "api/reservation/requests/reject",
+    adminApproveBorrowRequest: "api/reservation/requests/approve",
 
     adminRegister: "api/adminAuth/register",
     adminLogin: "api/adminAuth/login",
