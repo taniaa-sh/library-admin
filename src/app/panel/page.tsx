@@ -203,7 +203,7 @@ const AdminPage = async () => {
     // Dashboard Statistics
     const stats = {
         borrowedBooks: allBorrowRequests.filter(
-            (request) => request.status === "BORROWED"
+            (request) => request.status === "APPROVED"
         ).length,
 
         borrowedReq: allBorrowRequests.length,
