@@ -72,7 +72,7 @@ const AdminPage = (props: AdminDashboardProps) => {
     const router = useRouter();
 
     return (
-        <div className="w-full flex flex-col gap-6 !mt-[99px] md:!mt-[90px] lg:!mt-[110px] p-4 md:p-6 bg-light-300 dark:bg-dark-500">
+        <div className="min-h-dvh w-full flex flex-col gap-6 !mt-[99px] md:!mt-[90px] lg:!mt-[110px] p-4 md:p-6 bg-light-300 dark:bg-dark-500">
 
             {/* Summary Boxes */}
             <div className="flex flex-col md:flex-row gap-4 !max-w-[1440px]">
