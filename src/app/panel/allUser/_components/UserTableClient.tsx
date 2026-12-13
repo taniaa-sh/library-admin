@@ -11,6 +11,9 @@ import CustomButton from '@/components/CustomButton';
 import ReactPaginate from 'react-paginate';
 import { useRouter } from 'next/navigation';
 import DeleteAdminModal from '../../_components/DeleteAdminModal';
+import showToast from '@/utils/toast';
+import { AxiosMethodEnum } from '@/utils/type';
+import { Axios_Route } from '@/utils/axiosRoutes';
 
 interface User {
     _id: string;
@@ -35,6 +38,7 @@ const UserTableClient = ({ data }: Props) => {
     const [confirmOpen, setConfirmOpen] = useState(false);
     const [showDeleteModal, setShowDeleteModal] = useState<boolean>(false)
     const [id, setId] = useState<string | null>(null);
+    const [loadingDelete, setLoadingDelete] = useState(false);
 
     const isMobile = useMediaQuery('(max-width:768px)');
     const router = useRouter();
@@ -50,11 +54,6 @@ const UserTableClient = ({ data }: Props) => {
         router.push(`?page=${page}`);
     };
 
-    const handleClick = (event: React.MouseEvent<HTMLElement>, user: User) => {
-        setAnchorEl(event.currentTarget);
-        setSelectedUser(user);
-    };
-
     const handleClose = () => {
         setAnchorEl(null);
         setSelectedUser(null);
@@ -62,12 +61,69 @@ const UserTableClient = ({ data }: Props) => {
 
     const open = Boolean(anchorEl);
 
-    const handleDelete = () => {
-        if (!id) return;
+    const handleDelete = async () => {
+        if (!id || loadingDelete) return;
 
-        setUsers((prev) => prev.filter((user) => user._id !== id));
-        setShowDeleteModal(false);
-        setId(null);
+        setLoadingDelete(true);
+
+        try {
+            const obj = {
+                apiRoute: Axios_Route.adminDeleteUser,
+                data: {
+                    userId: id,
+                },
+            };
+
+            const response = await fetch('/api/post', {
+                method: AxiosMethodEnum.post,
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify(obj),
+            });
+
+            const res = await response.json();
+            const result = res?.response ?? res;
+
+            if (
+                !response.ok ||
+                res?.success === false ||
+                result?.success === false ||
+                result?.error
+            ) {
+                throw new Error(
+                    result?.message ||
+                    result?.detail ||
+                    res?.message ||
+                    'Failed to delete user'
+                );
+            }
+
+            showToast(
+                result?.message || 'User deleted successfully',
+                'success'
+            );
+
+            setUsers((prev) => prev.filter((user) => user._id !== id));
+
+            setShowDeleteModal(false);
+            setId(null);
+
+            router.refresh();
+
+        } catch (error) {
+            console.error('Delete user error:', error);
+
+            const message =
+                error instanceof Error
+                    ? error.message
+                    : 'Something went wrong';
+
+            showToast(message, 'error');
+
+        } finally {
+            setLoadingDelete(false);
+        }
     };
 
     const handleRoleChange = (newRole: "ADMIN" | "USER") => {
@@ -171,6 +227,7 @@ const UserTableClient = ({ data }: Props) => {
                     <DeleteAdminModal
                         setShowDeleteModal={setShowDeleteModal}
                         onDelete={() => handleDelete()}
+                        loading={loadingDelete}
                         isUser
                     />
                 )
