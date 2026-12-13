@@ -155,21 +155,25 @@ const AdminHeader = (props: PropsType) => {
 
                                         {/* PROFILE */}
                                         <div className="flex gap-2 items-center border-2 border-light-400 dark:border-dark-400 rounded-lg py-[10px] px-3 cursor-pointer">
-                                            <Image
-                                                src={imagesAddresses.images.profile}
-                                                alt="profile"
-                                                width={40}
-                                                height={40}
-                                                className="rounded-full"
-                                            />
+                                            <div className="
+    w-8 h-8 min-w-8
+    rounded-full
+    bg-primary-admin
+    text-white
+    flex items-center justify-center
+    font-semibold text-xs
+    uppercase
+">
+                                                {props.adminName?.trim()?.charAt(0) || "A"}
+                                            </div>
                                             <div className="flex flex-col gap-1">
                                                 <div className="flex items-center justify-between">
                                                     <p className="font-medium text-xs lg:text-base text-dark-400 dark:text-gray-100">{props.adminName}</p>
                                                     <Image
                                                         src={imagesAddresses.icons.logout}
                                                         alt="logout"
-                                                        width={16}
-                                                        height={16}
+                                                        width={20}
+                                                        height={20}
                                                         className="cursor-pointer"
                                                         onClick={() => {
                                                             setShowLogoutModal(true)

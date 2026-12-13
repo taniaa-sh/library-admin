@@ -91,13 +91,17 @@ const AdminSidebar = (props: PropsType) => {
                     cursor-pointer transition-all
                 "
                 >
-                    <Image
-                        src={imagesAddresses.images.profile}
-                        alt="profile"
-                        width={40}
-                        height={40}
-                        className="rounded-full"
-                    />
+                    <div className="
+    w-10 h-10 min-w-10
+    rounded-full
+    bg-primary-admin
+    text-white
+    flex items-center justify-center
+    font-semibold text-lg
+    uppercase
+">
+                        {props.adminName?.trim()?.charAt(0) || "A"}
+                    </div>
                     <div className="flex flex-col gap-1">
                         <div className="flex items-center justify-between">
                             <p className="font-medium text-base text-dark-400 dark:text-white">
