@@ -22,10 +22,10 @@ interface Admin {
 
 interface Props {
     data: Admin[];
-        currentAdminRole: 'ADMIN' | 'SUPER_ADMIN';
+    currentAdminRole: 'ADMIN' | 'SUPER_ADMIN';
 }
 
-const AdminTableClient = ({ data,currentAdminRole  }: Props) => {
+const AdminTableClient = ({ data, currentAdminRole }: Props) => {
     const [admins, setAdmins] = useState<Admin[]>(data);
     const [showDeleteModal, setShowDeleteModal] = useState(false);
     const [id, setId] = useState('');
@@ -154,26 +154,29 @@ const AdminTableClient = ({ data,currentAdminRole  }: Props) => {
             key: 'email',
             label: 'Email',
         },
-{
-    key: '_id',
-    label: '',
-    render: (row) => (
-        currentAdminRole === 'SUPER_ADMIN' ? (
-            <Image
-                src={imagesAddresses.icons.delete}
-                alt="Delete"
-                width={isMobile ? 16 : 20}
-                height={isMobile ? 16 : 20}
-                className="cursor-pointer"
-                onClick={() => {
-                    setId(row._id);
-                    setError('');
-                    setShowDeleteModal(true);
-                }}
-            />
-        ) : null
-    ),
-},
+
+        ...(currentAdminRole === 'SUPER_ADMIN'
+            ? [
+                {
+                    key: '_id' as const,
+                    label: '',
+                    render: (row: Admin) => (
+                        <Image
+                            src={imagesAddresses.icons.delete}
+                            alt="Delete"
+                            width={isMobile ? 16 : 20}
+                            height={isMobile ? 16 : 20}
+                            className="cursor-pointer"
+                            onClick={() => {
+                                setId(row._id);
+                                setError('');
+                                setShowDeleteModal(true);
+                            }}
+                        />
+                    ),
+                },
+            ]
+            : []),
     ];
 
     return (

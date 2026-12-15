@@ -285,25 +285,90 @@ const BorrowReqClient = ({ data }: Props) => {
             key: 'id',
             label: 'Actions',
             render: (row) => (
-                <div className="flex items-center justify-center gap-2">
+                <div className="flex items-center gap-2">
                     {row.status === 'PENDING' ? (
                         <>
+                            {/* Approve */}
                             <button
                                 type="button"
+                                title="Approve request"
+                                aria-label="Approve request"
                                 disabled={loadingId !== null}
                                 onClick={() => handleApprove(row)}
-                                className="rounded-lg bg-green-600 px-2 py-2 text-xs font-medium text-white transition hover:bg-green-700 disabled:cursor-not-allowed disabled:opacity-50"
+                                className="
+                            flex h-9 w-9 items-center justify-center
+                            rounded-xl border
+                            border-emerald-200 bg-emerald-50
+                            text-emerald-600
+                            transition-all duration-200
+                            hover:border-emerald-600
+                            hover:bg-emerald-600 hover:text-white
+                            active:scale-95
+                            focus-visible:outline-none
+                            focus-visible:ring-2 focus-visible:ring-emerald-500
+                            focus-visible:ring-offset-2
+                            disabled:cursor-not-allowed disabled:opacity-40
+                            dark:border-emerald-800/60
+                            dark:bg-emerald-900/20
+                            dark:text-emerald-400
+                            dark:hover:border-emerald-600
+                            dark:hover:bg-emerald-600 dark:hover:text-white
+                        "
                             >
-                                Approve
+                                <svg
+                                    xmlns="http://www.w3.org/2000/svg"
+                                    viewBox="0 0 24 24"
+                                    fill="none"
+                                    stroke="currentColor"
+                                    strokeWidth="2.5"
+                                    strokeLinecap="round"
+                                    strokeLinejoin="round"
+                                    className="h-4 w-4"
+                                >
+                                    <path d="m5 12 4 4L19 6" />
+                                </svg>
                             </button>
 
+                            {/* Reject */}
                             <button
                                 type="button"
+                                title="Reject request"
+                                aria-label="Reject request"
                                 disabled={loadingId !== null}
                                 onClick={() => openRejectModal(row)}
-                                className="rounded-lg bg-red-500 px-2 py-2 text-xs font-medium text-white transition hover:bg-red-600 disabled:cursor-not-allowed disabled:opacity-50"
+                                className="
+                            flex h-9 w-9 items-center justify-center
+                            rounded-xl border
+                            border-rose-200 bg-rose-50
+                            text-rose-600
+                            transition-all duration-200
+                            hover:border-rose-600
+                            hover:bg-rose-600 hover:text-white
+                            active:scale-95
+                            focus-visible:outline-none
+                            focus-visible:ring-2 focus-visible:ring-rose-500
+                            focus-visible:ring-offset-2
+                            disabled:cursor-not-allowed disabled:opacity-40
+                            dark:border-rose-800/60
+                            dark:bg-rose-900/20
+                            dark:text-rose-400
+                            dark:hover:border-rose-600
+                            dark:hover:bg-rose-600 dark:hover:text-white
+                        "
                             >
-                                Reject
+                                <svg
+                                    xmlns="http://www.w3.org/2000/svg"
+                                    viewBox="0 0 24 24"
+                                    fill="none"
+                                    stroke="currentColor"
+                                    strokeWidth="2.5"
+                                    strokeLinecap="round"
+                                    strokeLinejoin="round"
+                                    className="h-4 w-4"
+                                >
+                                    <path d="M18 6 6 18" />
+                                    <path d="m6 6 12 12" />
+                                </svg>
                             </button>
                         </>
                     ) : (
@@ -314,6 +379,7 @@ const BorrowReqClient = ({ data }: Props) => {
                 </div>
             ),
         },
+
     ];
 
     return (
