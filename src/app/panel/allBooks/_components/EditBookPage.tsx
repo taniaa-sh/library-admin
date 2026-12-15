@@ -235,7 +235,7 @@ const EditBookPage = ({ data }: Props) => {
                         {...register('title')}
                         type="text"
                         placeholder="Enter the book title"
-                        className="w-full border rounded-lg p-3 sm:p-4 focus:outline-none focus:ring-2 bg-light-600 dark:bg-dark-400 dark:!text-white text-sm sm:text-base"
+                        className="w-full border rounded-lg p-3 sm:p-4 focus:outline-none focus:ring-2 bg-light-600 dark:bg-dark-400 text-gray-900 dark:!text-white text-sm sm:text-base"
                         animate={errors.title ? { x: [0, -5, 5, -5, 5, 0] } : { x: 0 }}
                         key={shakeTrigger}
                         transition={{ duration: 0.4 }}
@@ -254,7 +254,7 @@ const EditBookPage = ({ data }: Props) => {
                         <motion.input
                             {...register('author')}
                             type="text"
-                            className="w-full border rounded-lg p-3 sm:p-4 focus:outline-none focus:ring-2 bg-light-600 dark:bg-dark-400 dark:!text-white text-sm sm:text-base"
+                            className="w-full border rounded-lg p-3 sm:p-4 focus:outline-none focus:ring-2 bg-light-600 dark:bg-dark-400 text-gray-900 dark:!text-white text-sm sm:text-base"
                             placeholder="Enter the author name"
                             animate={errors.author ? { x: [0, -5, 5, -5, 5, 0] } : { x: 0 }}
                             key={shakeTrigger}
@@ -273,7 +273,7 @@ const EditBookPage = ({ data }: Props) => {
                         <motion.input
                             {...register('totalNumberOfBooks')}
                             type="number"
-                            className="w-full border rounded-lg p-3 sm:p-4 focus:outline-none focus:ring-2 bg-light-600 dark:bg-dark-400 dark:!text-white text-sm sm:text-base"
+                            className="w-full border rounded-lg p-3 sm:p-4 focus:outline-none focus:ring-2 bg-light-600 dark:bg-dark-400 text-gray-900 dark:!text-white text-sm sm:text-base"
                             placeholder="Enter the total number of books"
                             animate={errors.totalNumberOfBooks ? { x: [0, -5, 5, -5, 5, 0] } : { x: 0 }}
                             key={shakeTrigger}
@@ -436,7 +436,7 @@ const EditBookPage = ({ data }: Props) => {
                             textareaRef.current = el;
                         }}
                         rows={3}
-                        className="w-full border rounded-lg px-3 py-4 sm:px-4 focus:outline-none focus:ring-2 bg-light-600 dark:bg-dark-400 dark:!text-white text-sm sm:text-base resize-none scroll-gray1"
+                        className="w-full border rounded-lg px-3 py-4 sm:px-4 focus:outline-none focus:ring-2 bg-light-600 dark:bg-dark-400 text-gray-900 dark:!text-white text-sm sm:text-base resize-none scroll-gray1"
                         placeholder="Write a brief summary of the book"
                         onChange={handleDescriptionChange}
                         style={{ lineHeight: `${LINE_HEIGHT}px`, maxHeight: `${MAX_HEIGHT}px` }}

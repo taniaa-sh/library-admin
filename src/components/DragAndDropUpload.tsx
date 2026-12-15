@@ -132,10 +132,9 @@ const DragAndDropUpload = ({
                         rounded-2xl border-2 border-dashed p-5
                         transition-all duration-300 sm:p-7
                         bg-light-600 dark:bg-dark-400
-                        ${
-                            isDragging
-                                ? "border-blue-500 bg-blue-50"
-                                : "border-gray-300 hover:border-blue-400"
+                        ${isDragging
+                            ? "border-blue-500 bg-blue-50"
+                            : "border-gray-300 hover:border-blue-400"
                         }
                     `}
                     onClick={() => inputRef.current?.click()}
@@ -223,27 +222,41 @@ const DragAndDropUpload = ({
                                 </button>
                             </div>
                         ) : type === "video" ? (
-                            <div className="flex w-full flex-col gap-4">
-                                <video
-                                    src={previewUrl}
-                                    controls
-                                    className="max-h-80 w-full rounded-xl sm:max-w-lg"
-                                />
 
-                                <button
-                                    type="button"
-                                    aria-label="Remove video"
-                                    onClick={handleRemoveFile}
-                                    className="flex size-10 items-center justify-center self-end rounded-xl transition-colors hover:bg-red-100 dark:hover:bg-red-900/30"
-                                >
-                                    <Image
-                                        src={imagesAddresses.icons.delete}
-                                        alt=""
-                                        width={22}
-                                        height={22}
+                            <div className="flex w-full justify-center">
+                                <div className="group relative w-full overflow-hidden rounded-2xl border border-gray-200 bg-black shadow-sm dark:border-gray-600 sm:max-w-lg">
+
+                                    <video
+                                        src={previewUrl}
+                                        controls
+                                        className="max-h-80 w-full object-contain"
                                     />
-                                </button>
+
+                                    <button
+                                        type="button"
+                                        aria-label="Remove video"
+                                        onClick={handleRemoveFile}
+                                        className="
+                absolute right-3 top-3 z-10
+                flex size-10 items-center justify-center
+                rounded-xl border border-white/20
+                bg-transparent text-white shadow-lg
+                backdrop-blur-md
+                transition-all duration-200
+                hover:scale-105
+                active:scale-95
+            "
+                                    >
+                                        <Image
+                                            src={imagesAddresses.icons.delete}
+                                            alt=""
+                                            width={20}
+                                            height={20}
+                                        />
+                                    </button>
+                                </div>
                             </div>
+
                         ) : (
                             <div className="flex w-full min-w-0 items-center justify-between gap-3">
                                 <div className="flex min-w-0 items-center gap-3">
