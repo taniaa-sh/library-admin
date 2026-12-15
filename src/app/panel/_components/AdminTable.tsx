@@ -24,7 +24,7 @@ function AdminTable<T>({ columns, data }: TableProps<T>) {
                         <EmptyList />
                     ) : (
                         <table className="border w-full border-gray-200 dark:border-gray-700">
-                            <thead className="bg-gray-100 dark:bg-gray-900">
+                            <thead className="bg-gray-100 dark:bg-dark-100">
                                 <tr>
                                     {columns.map((col, idx) => (
                                         <th
