@@ -154,16 +154,15 @@ const AdminHeader = (props: PropsType) => {
                                         </div>
 
                                         {/* PROFILE */}
-                                        <div className="flex gap-2 items-center border-2 border-light-400 dark:border-dark-400 rounded-lg py-[10px] px-3 cursor-pointer">
+                                        <div className="flex gap-2 items-center border-2 border-light-400 dark:border-dark-400 rounded-lg py-[10px] px-3 cursor-pointer overflow-x-hidden">
                                             <div className="
-    w-8 h-8 min-w-8
-    rounded-full
-    bg-primary-admin
-    text-white
-    flex items-center justify-center
-    font-semibold text-xs
-    uppercase
-">
+                                            w-8 h-8 min-w-8
+                                            rounded-full
+                                            bg-primary-admin
+                                            text-white
+                                            flex items-center justify-center
+                                            font-semibold text-xs
+                                            uppercase">
                                                 {props.adminName?.trim()?.charAt(0) || "A"}
                                             </div>
                                             <div className="flex flex-col gap-1">

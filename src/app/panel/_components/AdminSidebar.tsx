@@ -33,7 +33,7 @@ const AdminSidebar = (props: PropsType) => {
             flex-col h-[calc(100vh-124px)] 
             justify-between items-center 
             !min-h-screen overflow-y-auto p-4
-            transition-all text-black
+            transition-all text-black overflow-x-hidden
         ">
                 <div className="w-full">
                     {/* LOGO */}
@@ -88,7 +88,7 @@ const AdminSidebar = (props: PropsType) => {
                     border-2 border-light-400 dark:border-dark-400
                     rounded-xl py-[10px] px-3
                     bg-white dark:bg-dark-400
-                    cursor-pointer transition-all
+                    cursor-pointer transition-all overflow-x-hidden
                 "
                 >
                     <div className="
