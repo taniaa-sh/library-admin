@@ -4,7 +4,7 @@ import Image from 'next/image';
 import { useState } from 'react';
 import imagesAddresses from '@/utils/imageAddresses';
 import AdminTable, { Column } from '../../_components/AdminTable';
-import ReactPaginate from 'react-paginate';
+import ResponsivePagination from 'react-responsive-pagination';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { useMediaQuery } from '@mui/material';
 import DeleteAdminModal from '../../_components/DeleteAdminModal';
@@ -27,6 +27,7 @@ interface Props {
 
 const AdminTableClient = ({ data, currentAdminRole }: Props) => {
     const [admins, setAdmins] = useState<Admin[]>(data);
+    const [currentPage, setCurrentPage] = useState(1);
     const [showDeleteModal, setShowDeleteModal] = useState(false);
     const [id, setId] = useState('');
     const [isSubmitting, setIsSubmitting] = useState(false);
@@ -38,12 +39,6 @@ const AdminTableClient = ({ data, currentAdminRole }: Props) => {
 
     const itemsPerPage = 5;
     const totalPages = Math.ceil(admins.length / itemsPerPage);
-
-    const pageFromUrl = Number(searchParams.get('page')) || 1;
-    const currentPage = Math.min(
-        Math.max(pageFromUrl, 1),
-        Math.max(totalPages, 1)
-    );
 
     const currentAdmins = admins.slice(
         (currentPage - 1) * itemsPerPage,
@@ -192,23 +187,12 @@ const AdminTableClient = ({ data, currentAdminRole }: Props) => {
             <AdminTable columns={columns} data={currentAdmins} />
 
             {totalPages > 1 && (
-                <div className="flex justify-center mt-7 overflow-x-auto dark:!text-white">
-                    <ReactPaginate
-                        previousLabel="‹"
-                        nextLabel="›"
-                        breakLabel="…"
-                        pageCount={totalPages}
-                        forcePage={currentPage - 1}
-                        marginPagesDisplayed={1}
-                        pageRangeDisplayed={3}
-                        onPageChange={handlePageClick}
-                        containerClassName="flex items-center gap-1 text-xs sm:text-sm cursor-pointer select-none whitespace-nowrap"
-                        pageClassName="px-2 sm:px-3 py-1 border rounded-md border-gray-300 dark:border-dark-400 text-gray-700 dark:text-gray-200 hover:bg-gray-200 dark:hover:bg-dark-400 transition"
-                        activeClassName="bg-primary-admin text-white border-primary-admin"
-                        previousClassName="px-2 sm:px-3 py-1 border rounded-md border-gray-300 dark:border-dark-400 text-gray-700 dark:text-gray-200 hover:bg-gray-200 dark:hover:bg-dark-400 transition"
-                        nextClassName="px-2 sm:px-3 py-1 border rounded-md border-gray-300 dark:border-dark-400 text-gray-700 dark:text-gray-200 hover:bg-gray-200 dark:hover:bg-dark-400 transition"
-                        disabledClassName="opacity-40 cursor-not-allowed"
-                        breakClassName="dark:text-white text-gray-700"
+                <div className="flex justify-center mt-7 overflow-x-auto">
+                    <ResponsivePagination
+                        current={currentPage}
+                        total={totalPages}
+                        onPageChange={(page) => setCurrentPage(page)}
+                        maxWidth={300}
                     />
                 </div>
             )}
