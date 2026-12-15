@@ -36,12 +36,13 @@ interface AddBookResponse {
 }
 
 const AddBookPage = () => {
-
     const [loading, setLoading] = useState(false);
     const [color, setColor] = useState('');
     const [showPicker, setShowPicker] = useState(false);
     const [shakeTrigger, setShakeTrigger] = useState(0);
+
     const textareaRef = useRef<HTMLTextAreaElement | null>(null);
+
     const MAX_LINES = 20;
     const LINE_HEIGHT = 24;
     const MAX_HEIGHT = MAX_LINES * LINE_HEIGHT;
@@ -52,18 +53,47 @@ const AddBookPage = () => {
 
     const router = useRouter();
 
-    const handleDescriptionChange = (e: React.ChangeEvent<HTMLTextAreaElement>) => {
+    // Shared input styles
+    const getInputClass = (hasError: boolean = false) => `
+        w-full
+        rounded-xl
+        border
+        px-4 py-3
+        text-sm sm:text-base
+        font-medium
+        outline-none
+        transition-all duration-300
+        focus-visible:ring-2
+        focus-visible:ring-offset-2
+        focus-visible:ring-[#1565C0]
+        focus-visible:ring-offset-white
+        dark:focus-visible:ring-offset-[#201E1A]
+        bg-light-600 dark:bg-dark-400
+        text-[#17130F] dark:text-[#F8F2E6]
+        border-[#E5DED2] dark:border-white/10
+        placeholder:text-gray-400 dark:placeholder:text-gray-500
+        hover:border-[#1565C0]/50 dark:hover:border-[#1565C0]/60
+        ${hasError ? '!border-red-500 focus-visible:!ring-red-500' : ''}
+    `;
+
+    const handleDescriptionChange = (
+        e: React.ChangeEvent<HTMLTextAreaElement>
+    ) => {
         const el = textareaRef.current;
         if (!el) return;
 
-        setValue("description", e.target.value, { shouldValidate: true });
-        el.style.height = "auto";
+        setValue('description', e.target.value, {
+            shouldValidate: true,
+        });
+
+        el.style.height = 'auto';
+
         if (el.scrollHeight > MAX_HEIGHT) {
             el.style.height = `${MAX_HEIGHT}px`;
-            el.style.overflowY = "auto";
+            el.style.overflowY = 'auto';
         } else {
             el.style.height = `${el.scrollHeight}px`;
-            el.style.overflowY = "hidden";
+            el.style.overflowY = 'hidden';
         }
     };
 
@@ -77,8 +107,8 @@ const AddBookPage = () => {
         trigger,
     } = useForm<BookFormInputs>({
         resolver: yupResolver(schema),
-        mode: "onChange",
-        reValidateMode: "onChange",
+        mode: 'onChange',
+        reValidateMode: 'onChange',
     });
 
     const {
@@ -89,6 +119,7 @@ const AddBookPage = () => {
 
     useEffect(() => {
         const el = textareaRef.current;
+
         if (el) {
             el.style.height = 'auto';
             el.style.height = el.scrollHeight + 'px';
@@ -146,13 +177,15 @@ const AddBookPage = () => {
                 true,
                 undefined,
             );
-            router.push(SiteUrls.adminAllBooks)
+
+            router.push(SiteUrls.adminAllBooks);
 
             reset();
             setColor('');
             setBookImageFile(null);
             setBookVideoFile(null);
             setBookPdfFile(null);
+
         } catch (error) {
             console.error('Add book error:', error);
 
@@ -164,6 +197,7 @@ const AddBookPage = () => {
                 true,
                 undefined
             );
+
         } finally {
             setLoading(false);
         }
@@ -173,14 +207,14 @@ const AddBookPage = () => {
         const el = textareaRef.current;
         if (!el) return;
 
-        el.style.height = "auto";
+        el.style.height = 'auto';
 
         if (el.scrollHeight > MAX_HEIGHT) {
             el.style.height = `${MAX_HEIGHT}px`;
-            el.style.overflowY = "auto";
+            el.style.overflowY = 'auto';
         } else {
             el.style.height = `${el.scrollHeight}px`;
-            el.style.overflowY = "hidden";
+            el.style.overflowY = 'hidden';
         }
     }, []);
 
@@ -193,102 +227,150 @@ const AddBookPage = () => {
     return (
         <div className="!max-w-[1440px] flex flex-col gap-8 sm:gap-10 p-4 sm:p-6 rounded-xl shadow-lg dark:bg-dark-500">
 
-            <form onSubmit={handleSubmit(onSubmit)} className="flex flex-col gap-4 sm:gap-6">
+            <form
+                onSubmit={handleSubmit(onSubmit)}
+                className="flex flex-col gap-4 sm:gap-6"
+            >
+
                 {/* Title */}
-                <div className='w-full'>
-                    <label className="block text-xs sm:text-sm md:text-base font-medium mb-1 text-gray-900 dark:text-white">
+                <div className="w-full">
+                    <label className="block text-xs sm:text-sm md:text-base font-medium mb-2 text-[#403A32] dark:text-[#F8F2E6]">
                         Book Title
                     </label>
+
                     <motion.input
                         {...register('title')}
                         type="text"
                         placeholder="Enter the book title"
-                        className="w-full border rounded-lg p-3 sm:p-4 focus:outline-none focus:ring-2 bg-light-600 dark:bg-dark-400 dark:!text-white text-sm sm:text-base"
-                        animate={errors.title ? { x: [0, -5, 5, -5, 5, 0] } : { x: 0 }}
+                        className={getInputClass(!!errors.title)}
+                        animate={
+                            errors.title
+                                ? { x: [0, -5, 5, -5, 5, 0] }
+                                : { x: 0 }
+                        }
                         key={shakeTrigger}
                         transition={{ duration: 0.4 }}
                     />
+
                     {errors.title && (
-                        <p className="text-red-500 text-xs sm:text-sm mt-1">{errors.title.message}</p>
+                        <p className="text-red-500 text-xs sm:text-sm mt-1.5">
+                            {errors.title.message}
+                        </p>
                     )}
                 </div>
 
-                <div className='w-full flex flex-col gap-4 md:flex-row md:gap-4'>
+                <div className="w-full flex flex-col gap-4 md:flex-row md:gap-4">
+
                     {/* Author */}
-                    <div className='w-full'>
-                        <label className="block text-xs sm:text-sm md:text-base font-medium mb-1 text-gray-900 dark:text-white">
+                    <div className="w-full">
+                        <label className="block text-xs sm:text-sm md:text-base font-medium mb-2 text-[#403A32] dark:text-[#F8F2E6]">
                             Author
                         </label>
+
                         <motion.input
                             {...register('author')}
                             type="text"
-                            className="w-full border rounded-lg p-3 sm:p-4 focus:outline-none focus:ring-2 bg-light-600 dark:bg-dark-400 dark:!text-white text-sm sm:text-base"
+                            className={getInputClass(!!errors.author)}
                             placeholder="Enter the author name"
-                            animate={errors.author ? { x: [0, -5, 5, -5, 5, 0] } : { x: 0 }}
+                            animate={
+                                errors.author
+                                    ? { x: [0, -5, 5, -5, 5, 0] }
+                                    : { x: 0 }
+                            }
                             key={shakeTrigger}
                             transition={{ duration: 0.4 }}
                         />
+
                         {errors.author && (
-                            <p className="text-red-500 text-xs sm:text-sm mt-1">{errors.author.message}</p>
+                            <p className="text-red-500 text-xs sm:text-sm mt-1.5">
+                                {errors.author.message}
+                            </p>
                         )}
                     </div>
 
                     {/* Total Books */}
-                    <div className='w-full'>
-                        <label className="block text-xs sm:text-sm md:text-base font-medium mb-1 text-gray-900 dark:text-white">
+                    <div className="w-full">
+                        <label className="block text-xs sm:text-sm md:text-base font-medium mb-2 text-[#403A32] dark:text-[#F8F2E6]">
                             Total number of books
                         </label>
+
                         <motion.input
                             {...register('totalNumberOfBooks')}
                             type="number"
-                            className="w-full border rounded-lg p-3 sm:p-4 focus:outline-none focus:ring-2 bg-light-600 dark:bg-dark-400 dark:!text-white text-sm sm:text-base"
+                            className={getInputClass(!!errors.totalNumberOfBooks)}
                             placeholder="Enter the total number of books"
-                            animate={errors.totalNumberOfBooks ? { x: [0, -5, 5, -5, 5, 0] } : { x: 0 }}
+                            animate={
+                                errors.totalNumberOfBooks
+                                    ? { x: [0, -5, 5, -5, 5, 0] }
+                                    : { x: 0 }
+                            }
                             key={shakeTrigger}
                             transition={{ duration: 0.4 }}
                         />
+
                         {errors.totalNumberOfBooks && (
-                            <p className="text-red-500 text-xs sm:text-sm mt-1">{errors.totalNumberOfBooks.message}</p>
+                            <p className="text-red-500 text-xs sm:text-sm mt-1.5">
+                                {errors.totalNumberOfBooks.message}
+                            </p>
                         )}
                     </div>
                 </div>
 
-                <div className='w-full flex flex-col gap-4 md:flex-row md:gap-4'>
+                <div className="w-full flex flex-col gap-4 md:flex-row md:gap-4">
+
                     {/* Genre */}
-                    <div className='w-full'>
-                        <label className="block text-xs sm:text-sm md:text-base font-medium mb-1 text-gray-900 dark:text-white">
+                    <div className="w-full">
+                        <label className="block text-xs sm:text-sm md:text-base font-medium mb-2 text-[#403A32] dark:text-[#F8F2E6]">
                             Genre
                         </label>
+
                         <motion.div
-                            animate={errors.genre ? { x: [0, -5, 5, -5, 5, 0] } : { x: 0 }}
+                            animate={
+                                errors.genre
+                                    ? { x: [0, -5, 5, -5, 5, 0] }
+                                    : { x: 0 }
+                            }
                             key={shakeTrigger}
                             transition={{ duration: 0.4 }}
                         >
                             <CustomInputSelect
                                 name="genre"
                                 placeholder="Select a genre"
-                                Values={["Fiction", "Non-fiction", "Science", "Biography"]}
-                                value={watch("genre")}
+                                Values={[
+                                    'Fiction',
+                                    'Non-fiction',
+                                    'Science',
+                                    'Biography',
+                                ]}
+                                value={watch('genre')}
                                 onChange={(val: string | number) => {
-                                    setValue("genre", String(val));
-                                    trigger("genre");
+                                    setValue('genre', String(val));
+                                    trigger('genre');
                                 }}
-                                errors={errors.genre?.message ? [errors.genre.message] : []}
+                                errors={
+                                    errors.genre?.message
+                                        ? [errors.genre.message]
+                                        : []
+                                }
                                 containerClassName="w-full"
                             />
                         </motion.div>
+
                         {errors.genre && (
-                            <p className="text-red-500 text-xs sm:text-sm mt-1">{errors.genre.message}</p>
+                            <p className="text-red-500 text-xs sm:text-sm mt-1.5">
+                                {errors.genre.message}
+                            </p>
                         )}
                     </div>
 
                     {/* Book Primary Color */}
                     <div className="relative w-full">
-                        <label className="block text-xs sm:text-sm md:text-base font-medium mb-1 text-gray-900 dark:text-white">
+                        <label className="block text-xs sm:text-sm md:text-base font-medium mb-2 text-[#403A32] dark:text-[#F8F2E6]">
                             Book Primary Color
                         </label>
 
                         <motion.input
+                            id="bookPrimaryColorInput"
                             type="text"
                             {...register('bookPrimaryColor')}
                             value={color}
@@ -298,20 +380,43 @@ const AddBookPage = () => {
                         />
 
                         <motion.div
-                            onClick={() => document.getElementById('bookPrimaryColorInput')?.focus()}
-                            className={`w-full border rounded-lg p-3 pl-4 bg-light-600 dark:bg-dark-400 text-sm sm:text-base cursor-pointer
-                            ${!color ? 'text-gray-400' : 'text-gray-700 dark:text-white'}
+                            onClick={() =>
+                                document.getElementById('bookPrimaryColorInput')?.focus()
+                            }
+                            className={`
+                                w-full rounded-xl border px-4 py-3
+                                text-sm sm:text-base font-medium
+                                outline-none transition-all duration-300
+                                bg-light-600 dark:bg-dark-400
+                                border-[#E5DED2] dark:border-white/10
+                                hover:border-[#1565C0]/50 dark:hover:border-[#1565C0]/60
+                                cursor-pointer
+                                ${errors.bookPrimaryColor
+                                    ? '!border-red-500'
+                                    : ''
+                                }
+                                ${!color
+                                    ? 'text-gray-400 dark:text-gray-500'
+                                    : 'text-[#17130F] dark:text-[#F8F2E6]'
+                                }
                             `}
-                            animate={errors.bookPrimaryColor ? { x: [0, -5, 5, -5, 5, 0] } : { x: 0 }}
+                            animate={
+                                errors.bookPrimaryColor
+                                    ? { x: [0, -5, 5, -5, 5, 0] }
+                                    : { x: 0 }
+                            }
                             key={shakeTrigger}
                             transition={{ duration: 0.4 }}
                         >
-                            <div className='flex items-center gap-2'>
+                            <div className="flex items-center gap-2">
                                 <div
-                                    style={{ backgroundColor: color || 'transparent' }}
-                                    className="w-5 h-5 sm:w-6 sm:h-6 rounded border border-gray-300"
+                                    style={{
+                                        backgroundColor: color || 'transparent',
+                                    }}
+                                    className="w-5 h-5 sm:w-6 sm:h-6 rounded border border-gray-300 shrink-0"
                                 />
-                                <p className={`${!color ? 'text-gray-400' : 'text-gray-700 dark:text-white'} text-sm sm:text-base`}>
+
+                                <p className="text-sm sm:text-base">
                                     {color || 'Select a color'}
                                 </p>
                             </div>
@@ -326,21 +431,26 @@ const AddBookPage = () => {
                                     onChange={(c) => setColor(c.hex)}
                                     onChangeComplete={(c) => {
                                         setColor(c.hex);
-                                        setValue('bookPrimaryColor', c.hex, { shouldValidate: true });
+                                        setValue('bookPrimaryColor', c.hex, {
+                                            shouldValidate: true,
+                                        });
                                         setShowPicker(false);
                                     }}
                                 />
                             </div>
                         )}
+
                         {errors.bookPrimaryColor && (
-                            <p className="text-red-500 text-xs sm:text-sm mt-1">{errors.bookPrimaryColor.message}</p>
+                            <p className="text-red-500 text-xs sm:text-sm mt-1.5">
+                                {errors.bookPrimaryColor.message}
+                            </p>
                         )}
                     </div>
                 </div>
 
                 {/* Book Image */}
                 <div>
-                    <label className="block text-xs sm:text-sm md:text-base font-medium !mb-3 text-gray-900 dark:text-white">
+                    <label className="block text-xs sm:text-sm md:text-base font-medium mb-3 text-[#403A32] dark:text-[#F8F2E6]">
                         Book Image
                     </label>
 
@@ -349,6 +459,7 @@ const AddBookPage = () => {
                         onChange={(file) => {
                             if (file instanceof File) {
                                 setBookImageFile(file);
+
                                 setValue('bookImage', file.name, {
                                     shouldValidate: true,
                                     shouldDirty: true,
@@ -362,7 +473,7 @@ const AddBookPage = () => {
 
                 {/* Book Video */}
                 <div>
-                    <label className="block text-xs sm:text-sm md:text-base font-medium mb-1 text-gray-900 dark:text-white">
+                    <label className="block text-xs sm:text-sm md:text-base font-medium mb-3 text-[#403A32] dark:text-[#F8F2E6]">
                         Book Video
                     </label>
 
@@ -371,6 +482,7 @@ const AddBookPage = () => {
                         onChange={(file) => {
                             if (file instanceof File) {
                                 setBookVideoFile(file);
+
                                 setValue('bookVideo', file.name, {
                                     shouldValidate: true,
                                     shouldDirty: true,
@@ -382,9 +494,9 @@ const AddBookPage = () => {
                     />
                 </div>
 
-                {/* Book pdf */}
+                {/* Book PDF */}
                 <div>
-                    <label className="block text-xs sm:text-sm md:text-base font-medium mb-1 text-gray-900 dark:text-white">
+                    <label className="block text-xs sm:text-sm md:text-base font-medium mb-3 text-[#403A32] dark:text-[#F8F2E6]">
                         Book PDF
                     </label>
 
@@ -393,6 +505,7 @@ const AddBookPage = () => {
                         onChange={(file) => {
                             if (file instanceof File) {
                                 setBookPdfFile(file);
+
                                 setValue('bookPdf', file.name, {
                                     shouldValidate: true,
                                     shouldDirty: true,
@@ -406,9 +519,10 @@ const AddBookPage = () => {
 
                 {/* Book Summary */}
                 <div>
-                    <label className="block text-xs sm:text-sm md:text-base font-medium mb-1 text-gray-900 dark:text-white">
+                    <label className="block text-xs sm:text-sm md:text-base font-medium mb-2 text-[#403A32] dark:text-[#F8F2E6]">
                         Book Summary
                     </label>
+
                     <motion.textarea
                         {...descriptionRest}
                         ref={(el) => {
@@ -416,16 +530,27 @@ const AddBookPage = () => {
                             textareaRef.current = el;
                         }}
                         rows={3}
-                        className="w-full border rounded-lg px-3 py-4 sm:px-4 focus:outline-none focus:ring-2 bg-light-600 dark:bg-dark-400 dark:!text-white text-sm sm:text-base resize-none scroll-gray1"
+                        className={`
+                            ${getInputClass(!!errors.description)}
+                            px-4 py-3
+                            resize-none
+                            scroll-gray1
+                        `}
                         placeholder="Write a brief summary of the book"
                         onChange={handleDescriptionChange}
-                        style={{ lineHeight: `${LINE_HEIGHT}px`, maxHeight: `${MAX_HEIGHT}px` }}
+                        style={{
+                            lineHeight: `${LINE_HEIGHT}px`,
+                            maxHeight: `${MAX_HEIGHT}px`,
+                        }}
                     />
 
                     {errors.description && (
-                        <p className="text-red-500 text-xs sm:text-sm mt-1">{errors.description.message}</p>
+                        <p className="text-red-500 text-xs sm:text-sm mt-1.5">
+                            {errors.description.message}
+                        </p>
                     )}
                 </div>
+
                 <CustomButton
                     text={loading ? 'Updating...' : 'Update Book'}
                     containerClassName="w-full sm:w-fit py-2 sm:py-3 cursor-pointer"
@@ -433,6 +558,7 @@ const AddBookPage = () => {
                     type="submit"
                     loading={loading}
                 />
+
             </form>
         </div>
     );
