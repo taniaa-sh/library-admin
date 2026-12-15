@@ -1,4 +1,3 @@
-
 "use client";
 
 import imagesAddresses from "@/utils/imageAddresses";
