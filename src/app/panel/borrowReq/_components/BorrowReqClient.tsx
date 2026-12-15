@@ -217,7 +217,9 @@ const BorrowReqClient = ({ data }: Props) => {
             key: 'quantity',
             label: 'Quantity',
             render: (row) => (
-                <span className="font-semibold">{row.quantity}</span>
+                <span className="block w-full text-center font-semibold">
+                    {row.quantity}
+                </span>
             ),
         },
         {
@@ -225,27 +227,23 @@ const BorrowReqClient = ({ data }: Props) => {
             label: 'Status',
             render: (row) => {
                 const statusStyles: Record<string, string> = {
-                    PENDING:
-                        'bg-yellow-100 text-yellow-700 dark:bg-yellow-900/30 dark:text-yellow-300',
-                    APPROVED:
-                        'bg-blue-100 text-blue-700 dark:bg-blue-900/30 dark:text-blue-300',
-                    REJECTED:
-                        'bg-red-100 text-red-700 dark:bg-red-900/30 dark:text-red-300',
-                    BORROWED:
-                        'bg-purple-100 text-purple-700 dark:bg-purple-900/30 dark:text-purple-300',
-                    RETURNED:
-                        'bg-green-100 text-green-700 dark:bg-green-900/30 dark:text-green-300',
-                    CANCELLED:
-                        'bg-gray-100 text-gray-700 dark:bg-gray-800 dark:text-gray-300',
+                    PENDING: 'bg-yellow-100 text-yellow-700 dark:bg-yellow-900/30 dark:text-yellow-300',
+                    APPROVED: 'bg-blue-100 text-blue-700 dark:bg-blue-900/30 dark:text-blue-300',
+                    REJECTED: 'bg-red-100 text-red-700 dark:bg-red-900/30 dark:text-red-300',
+                    BORROWED: 'bg-purple-100 text-purple-700 dark:bg-purple-900/30 dark:text-purple-300',
+                    RETURNED: 'bg-green-100 text-green-700 dark:bg-green-900/30 dark:text-green-300',
+                    CANCELLED: 'bg-gray-100 text-gray-700 dark:bg-gray-800 dark:text-gray-300',
                 };
 
                 return (
-                    <span
-                        className={`inline-flex rounded-lg px-3 py-2 text-xs font-medium whitespace-nowrap ${statusStyles[row.status] || statusStyles.CANCELLED
-                            }`}
-                    >
-                        {row.status}
-                    </span>
+                    <div className="flex justify-center">
+                        <span
+                            className={`inline-flex rounded-lg px-3 py-2 text-xs font-medium whitespace-nowrap ${statusStyles[row.status] || statusStyles.CANCELLED
+                                }`}
+                        >
+                            {row.status}
+                        </span>
+                    </div>
                 );
             },
         },
@@ -278,7 +276,7 @@ const BorrowReqClient = ({ data }: Props) => {
             key: 'rejectedReason',
             label: 'Rejected Reason',
             render: (row) => (
-                <span className="text-sm text-red-500 max-w-[180px] block break-words">
+                <span className="text-sm block w-full text-center text-red-500 max-w-[180px] break-words">
                     {row.rejectedReason || '-'}
                 </span>
             ),
@@ -287,14 +285,14 @@ const BorrowReqClient = ({ data }: Props) => {
             key: 'id',
             label: 'Actions',
             render: (row) => (
-                <div className="flex items-center gap-2">
+                <div className="flex items-center justify-center gap-2">
                     {row.status === 'PENDING' ? (
                         <>
                             <button
                                 type="button"
                                 disabled={loadingId !== null}
                                 onClick={() => handleApprove(row)}
-                                className="flex items-center justify-center gap-1.5 rounded-lg bg-green-600 px-1 py-2 text-xs font-medium text-white transition hover:bg-green-700 disabled:cursor-not-allowed disabled:opacity-50"
+                                className="rounded-lg bg-green-600 px-2 py-2 text-xs font-medium text-white transition hover:bg-green-700 disabled:cursor-not-allowed disabled:opacity-50"
                             >
                                 Approve
                             </button>
@@ -303,7 +301,7 @@ const BorrowReqClient = ({ data }: Props) => {
                                 type="button"
                                 disabled={loadingId !== null}
                                 onClick={() => openRejectModal(row)}
-                                className="flex items-center justify-center gap-1.5 rounded-lg bg-red-500 px-1 py-2 text-xs font-medium text-white transition hover:bg-red-600 disabled:cursor-not-allowed disabled:opacity-50"
+                                className="rounded-lg bg-red-500 px-2 py-2 text-xs font-medium text-white transition hover:bg-red-600 disabled:cursor-not-allowed disabled:opacity-50"
                             >
                                 Reject
                             </button>
@@ -359,7 +357,7 @@ const BorrowReqClient = ({ data }: Props) => {
                     data={data}
                 />
 
-                {totalPages > 1 && (
+                {/* {totalPages > 1 && (
                     <div className="mt-7 flex justify-center overflow-x-auto dark:!text-white">
                         <ReactPaginate
                             previousLabel="‹"
@@ -378,7 +376,7 @@ const BorrowReqClient = ({ data }: Props) => {
                             breakClassName="dark:text-white text-gray-700"
                         />
                     </div>
-                )}
+                )} */}
             </div>
         </>
     );
