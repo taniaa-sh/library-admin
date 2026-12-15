@@ -5,7 +5,7 @@ import { useState } from 'react';
 import imagesAddresses from '@/utils/imageAddresses';
 import AdminTable, { Column } from '../../_components/AdminTable';
 import ResponsivePagination from 'react-responsive-pagination';
-import { useRouter, useSearchParams } from 'next/navigation';
+import { useRouter } from 'next/navigation';
 import { useMediaQuery } from '@mui/material';
 import DeleteAdminModal from '../../_components/DeleteAdminModal';
 import { Axios_Route } from '@/utils/axiosRoutes';
@@ -35,7 +35,6 @@ const AdminTableClient = ({ data, currentAdminRole }: Props) => {
 
     const isMobile = useMediaQuery('(max-width:768px)');
     const router = useRouter();
-    const searchParams = useSearchParams();
 
     const itemsPerPage = 5;
     const totalPages = Math.ceil(admins.length / itemsPerPage);
